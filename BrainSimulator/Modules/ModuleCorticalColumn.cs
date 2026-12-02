@@ -178,7 +178,7 @@ namespace BrainSimulator.Modules
             bool flowControl = AddFixedRelationshipRow(outputRow, has_inst, "has-inst");
             if (!flowControl)
                 return;
-            flowControl = AddFixedRelationshipRow(outputRow, has_a, "has-a");
+            flowControl = AddFixedRelationshipRow(outputRow, has_a, "has-attr");
             if (!flowControl)
                 return;
             flowControl = AddFixedRelationshipRow(outputRow, isa, "is-a");
@@ -186,7 +186,7 @@ namespace BrainSimulator.Modules
                 return;
 
             //handle part-of relationships
-            Neuron nSource = theNeuronArray.GetNeuron("part-of");
+            Neuron nSource = theNeuronArray.GetNeuron("is-attr-of");
             if (nSource is null) return;
             nSource.AddSynapse(mv.GetNeuronAt(part_of).id, 1, Synapse.modelType.Gate);
             mv.GetNeuronAt(part_of).AddSynapse(mv.GetNeuronAt(outputRow).id, 1);

@@ -8,10 +8,19 @@ namespace BrainSimulator
     public partial class Help : Window
     {
         private const string HelpHost = "brainsimulator-help.invalid";
+
+        //the Store build has its own pages focused on the Atomic Thought demos
+#if STORE_BUILD
+        public const string GettingStartedPage = "GettingStartedStore.html";
+        public const string ContentsPage = "UIStore.html";
+#else
+        public const string GettingStartedPage = "GettingStarted0.html";
+        public const string ContentsPage = "UI.html";
+#endif
         private string requestedPage;
         private bool closed;
 
-        public Help(string page = "GettingStarted0.html")
+        public Help(string page = GettingStartedPage)
         {
             InitializeComponent();
             requestedPage = page;
@@ -123,12 +132,12 @@ namespace BrainSimulator
 
         private void GettingStarted_Click(object sender, RoutedEventArgs e)
         {
-            NavigateTo("GettingStarted0.html");
+            NavigateTo(GettingStartedPage);
         }
 
         private void Contents_Click(object sender, RoutedEventArgs e)
         {
-            NavigateTo("UI.html");
+            NavigateTo(ContentsPage);
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)

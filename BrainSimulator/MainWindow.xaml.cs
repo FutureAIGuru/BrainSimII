@@ -99,6 +99,11 @@ namespace BrainSimulator
             // Store releases use Store-managed updates and omit the Discord link.
             menuJoinDiscord.Visibility = Visibility.Collapsed;
             menuCheckUpdates.Visibility = Visibility.Collapsed;
+            // Store releases ship only the demos which support the Atomic Thoughts book.
+            string[] storeDemos = { "Basic Neurons", "Hebbian Synapses", "Color Identifier", "Atomic Thought Recognition" };
+            foreach (object item in LibraryMenu.Items)
+                if (item is MenuItem mi && Array.IndexOf(storeDemos, mi.Header as string) < 0)
+                    mi.Visibility = Visibility.Collapsed;
 #endif
             
             engineThread.Priority = ThreadPriority.Lowest;

@@ -1,20 +1,20 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<NeuronArray xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <networkNotes />
+<NeuronArray xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <networkNotes>&lt;Section xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xml:space="preserve" TextAlignment="Left" FontFamily="Segoe UI" FontSize="12" Foreground="#FF000000"&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span FontWeight="Bold" FontSize="14"&gt;&lt;Run&gt;Purpose&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;This network shows how Atomic Thoughts, described in Chapters 2 and 4 of the book "AI With Understanding", can work in ordinary spiking neurons. Each gray column on the right is one Thought. Each input row is a word. Relationships between Thoughts are learned synapses. Learning by co-activation, retrieval, recognition from partial evidence, and inheritance each take only a few milliseconds, with no conventional neural-network calculations.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span FontWeight="Bold" FontSize="14"&gt;&lt;Run&gt;Layout&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;- Far left: shortcut neurons. Click one to fire a preset combination of neurons.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;- Input rows: "word" presents the word; word* marks it as the target of a Relationship being taught; word-out lights when the network answers with that Thought.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;- Middle: control neurons. is-a, has-inst, has-attr, and is-attr-of are Relationship types; clicking one turns it on for 8 spikes (32 ms). this and recur control how activity flows inside the Thought columns. I and Inverse teach Relationships in reverse.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;- Hover over any neuron to see what it does.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span FontWeight="Bold" FontSize="14"&gt;&lt;Run&gt;Things to try&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;The engine is already running when the network opens. Each click starts something being learned or retrieved: wait until all activity has stopped before clicking the next item. Clicking too soon can confuse the network, for example by allocating an extra column or learning the wrong Relationship.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;1. Allocate Thoughts: click each input word once, one at a time: "cat", "dog", "meows", "barks", "fur", "tail", "animal", "motion", "living thing", "growth". Each one claims the next free column. Now click "cat" again: In0 and in-fired fire and no new column is used, because the Thought already exists.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;2. Teach attributes: click "teach cat", then "teach dog". Each teaches three has-attr Relationships, and I then teaches the inverse is-attr-of Relationships. The weight bars on the synapses show what was learned.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;3. Retrieve: click has-attr, then the input "dog". barks-out, fur-out, and tail-out light.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;4. Recognize: click "barks fur tail" and dog-out lights. "meows fur tail" gives cat. "barks tail" is partial evidence but still gives dog. "fur tail" is ambiguous, because cat and dog both have fur and tails.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;5. Inheritance: click "dog is-a animal", "animal has motion", "animal is-a living", and "living has growth". Then click "inherit dog". dog's own attributes light first, then motion (inherited from animal), then growth (from living thing). Each level of inheritance takes about 2 ms, because recur feeds each result back in as the next source.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;6. Forget: click the De neuron in a column (for example De3) to erase that Thought and free its column.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span FontWeight="Bold" FontSize="14"&gt;&lt;Run&gt;Notes&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;- Input word labels must start with a quotation mark: that is how the Thought columns find the inputs when the modules are initialized.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;Paragraph Margin="0,0,0,4"&gt;&lt;Span&gt;&lt;Run&gt;- Timing: with the refractory period set to 4, each engine cycle represents 1 ms.&lt;/Run&gt;&lt;/Span&gt;&lt;/Paragraph&gt;&lt;/Section&gt;</networkNotes>
   <hideNotes>false</hideNotes>
-  <Generation>140</Generation>
+  <Generation>380</Generation>
   <EngineSpeed>500</EngineSpeed>
   <EngineIsPaused>false</EngineIsPaused>
   <arraySize>600</arraySize>
   <rows>20</rows>
   <refractoryDelay>4</refractoryDelay>
-  <animateSynapses>false</animateSynapses>
+  <animateSynapses>true</animateSynapses>
   <lastFireCount>0</lastFireCount>
   <displayParams>
-    <NeuronDisplaySize>119.43215</NeuronDisplaySize>
+    <NeuronDisplaySize>62</NeuronDisplaySize>
     <DisplayOffset>
-      <X>-33.26660926067757</X>
-      <Y>-294.72173362668536</Y>
+      <X>0</X>
+      <Y>0</Y>
     </DisplayOffset>
     <NeuronRows>20</NeuronRows>
   </displayParams>
@@ -528,9 +528,59 @@
   <RefractoryDelay>4</RefractoryDelay>
   <Neurons>
     <Neuron>
+      <Id>0</Id>
+      <LeakRate>0</LeakRate>
+      <Label>teach\ncat||?Teach [cat has-attr meows], [cat has-attr fur], [cat has-attr tail], plus the inverses via I. Allocate all the words first.</Label>
+      <Synapses>
+        <Synapse>
+          <TargetNeuron>40</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>247</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>102</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>104</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>105</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>187</TargetNeuron>
+        </Synapse>
+      </Synapses>
+    </Neuron>
+    <Neuron>
       <Id>1</Id>
       <LeakRate>0</LeakRate>
-      <Label>M,F,T</Label>
+      <Label>teach\ndog||?Teach [dog has-attr barks], [dog has-attr fur], [dog has-attr tail]. Fires "dog", the targets barks*, fur*, tail*, has-attr, and I (which teaches the inverses). Allocate all the words first.</Label>
+      <Synapses>
+        <Synapse>
+          <TargetNeuron>104</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>105</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>41</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>247</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>103</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>187</TargetNeuron>
+        </Synapse>
+      </Synapses>
+    </Neuron>
+    <Neuron>
+      <Id>3</Id>
+      <LeakRate>0</LeakRate>
+      <Label>meows\nfur\ntail||?Recognize: presents meows, fur, and tail together with is-attr-of. The Thought with those attributes (cat) should win and light cat-out.</Label>
       <Synapses>
         <Synapse>
           <Weight>1.03</Weight>
@@ -551,59 +601,21 @@
       </Synapses>
     </Neuron>
     <Neuron>
-      <Id>2</Id>
-      <LeakRate>0</LeakRate>
-      <Label>B,F,T</Label>
-      <Synapses>
-        <Synapse>
-          <Weight>1.03</Weight>
-          <TargetNeuron>43</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <Weight>1.03</Weight>
-          <TargetNeuron>44</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <Weight>1.03</Weight>
-          <TargetNeuron>45</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <Weight>1.03</Weight>
-          <TargetNeuron>248</TargetNeuron>
-        </Synapse>
-      </Synapses>
-    </Neuron>
-    <Neuron>
-      <Id>3</Id>
-      <LeakRate>0</LeakRate>
-      <Label>F,T</Label>
-      <Synapses>
-        <Synapse>
-          <Weight>1.03</Weight>
-          <TargetNeuron>248</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <Weight>1.03</Weight>
-          <TargetNeuron>44</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <Weight>1.03</Weight>
-          <TargetNeuron>45</TargetNeuron>
-        </Synapse>
-      </Synapses>
-    </Neuron>
-    <Neuron>
       <Id>4</Id>
       <LeakRate>0</LeakRate>
-      <Label>B,T</Label>
+      <Label>barks\nfur\ntail||?Recognize: presents barks, fur, and tail with is-attr-of. dog-out should light.</Label>
       <Synapses>
         <Synapse>
           <Weight>1.03</Weight>
-          <TargetNeuron>45</TargetNeuron>
+          <TargetNeuron>43</TargetNeuron>
         </Synapse>
         <Synapse>
           <Weight>1.03</Weight>
-          <TargetNeuron>43</TargetNeuron>
+          <TargetNeuron>44</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <Weight>1.03</Weight>
+          <TargetNeuron>45</TargetNeuron>
         </Synapse>
         <Synapse>
           <Weight>1.03</Weight>
@@ -614,61 +626,133 @@
     <Neuron>
       <Id>5</Id>
       <LeakRate>0</LeakRate>
-      <Label>dog</Label>
+      <Label>fur\ntail||?Recognize from ambiguous evidence: both cat and dog have fur and a tail, so neither is a clear winner.</Label>
       <Synapses>
         <Synapse>
-          <TargetNeuron>104</TargetNeuron>
+          <Weight>1.03</Weight>
+          <TargetNeuron>248</TargetNeuron>
         </Synapse>
         <Synapse>
-          <TargetNeuron>105</TargetNeuron>
+          <Weight>1.03</Weight>
+          <TargetNeuron>44</TargetNeuron>
         </Synapse>
         <Synapse>
-          <TargetNeuron>41</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>247</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>103</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>8</TargetNeuron>
+          <Weight>1.03</Weight>
+          <TargetNeuron>45</TargetNeuron>
         </Synapse>
       </Synapses>
     </Neuron>
     <Neuron>
       <Id>6</Id>
       <LeakRate>0</LeakRate>
-      <Label>cat</Label>
+      <Label>barks\ntail||?Recognize from partial evidence: barks and tail are enough for dog to win even without fur.</Label>
       <Synapses>
         <Synapse>
-          <TargetNeuron>40</TargetNeuron>
+          <Weight>1.03</Weight>
+          <TargetNeuron>45</TargetNeuron>
         </Synapse>
         <Synapse>
-          <TargetNeuron>247</TargetNeuron>
+          <Weight>1.03</Weight>
+          <TargetNeuron>43</TargetNeuron>
         </Synapse>
         <Synapse>
-          <TargetNeuron>102</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>104</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>105</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>8</TargetNeuron>
+          <Weight>1.03</Weight>
+          <TargetNeuron>248</TargetNeuron>
         </Synapse>
       </Synapses>
     </Neuron>
     <Neuron>
       <Id>8</Id>
-      <Model>LIF</Model>
-      <AxonDelay>24</AxonDelay>
-      <Label>l</Label>
+      <LeakRate>0</LeakRate>
+      <Label>dog\nis-a\nanimal||?Teach [dog is-a animal] (and, via I, the inverse [animal has-inst dog]).</Label>
       <Synapses>
         <Synapse>
-          <TargetNeuron>188</TargetNeuron>
+          <TargetNeuron>41</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>106</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>227</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>187</TargetNeuron>
+        </Synapse>
+      </Synapses>
+    </Neuron>
+    <Neuron>
+      <Id>9</Id>
+      <LeakRate>0</LeakRate>
+      <Label>animal\nhas\nmotion||?Teach [animal has-attr motion] (and the inverse [motion is-attr-of animal]).</Label>
+      <Synapses>
+        <Synapse>
+          <TargetNeuron>46</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>107</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>247</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>187</TargetNeuron>
+        </Synapse>
+      </Synapses>
+    </Neuron>
+    <Neuron>
+      <Id>10</Id>
+      <LeakRate>0</LeakRate>
+      <Label>animal\nis-a\nliving||?Teach [animal is-a living thing] (and the inverse [living thing has-inst animal]).</Label>
+      <Synapses>
+        <Synapse>
+          <TargetNeuron>46</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>108</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>227</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>187</TargetNeuron>
+        </Synapse>
+      </Synapses>
+    </Neuron>
+    <Neuron>
+      <Id>11</Id>
+      <LeakRate>0</LeakRate>
+      <Label>living\nhas\ngrowth||?Teach [living thing has-attr growth] (and the inverse [growth is-attr-of living thing]).</Label>
+      <Synapses>
+        <Synapse>
+          <TargetNeuron>48</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>109</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>247</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>187</TargetNeuron>
+        </Synapse>
+      </Synapses>
+    </Neuron>
+    <Neuron>
+      <Id>13</Id>
+      <LeakRate>0</LeakRate>
+      <Label>inherit\ndog||?Ask "what attributes does dog have, including inherited ones?" Turns on is-a, has-attr, and recur, and presents "dog". dog's own attributes light first, then motion (inherited from animal), then growth (from living thing), each level a couple of ms later.</Label>
+      <Synapses>
+        <Synapse>
+          <TargetNeuron>227</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>247</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>208</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>41</TargetNeuron>
         </Synapse>
       </Synapses>
     </Neuron>
@@ -677,7 +761,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"cat"</Label>
+      <Label>"cat"||?"cat": click to present the word cat (8 spikes). If no Thought exists for it yet, the next free column is allocated to it.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>60</TargetNeuron>
@@ -690,7 +774,7 @@
           <Model>Gate</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0853848</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>286</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -756,7 +840,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"dog"</Label>
+      <Label>"dog"||?"dog": click to present the word dog (8 spikes). If no Thought exists for it yet, the next free column is allocated to it.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>61</TargetNeuron>
@@ -784,7 +868,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0868168</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>346</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -835,7 +919,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"meows"</Label>
+      <Label>"meows"||?"meows": click to present the word meows (8 spikes). If no Thought exists for it yet, the next free column is allocated to it.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>62</TargetNeuron>
@@ -853,7 +937,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0858513</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>306</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -914,7 +998,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"barks"</Label>
+      <Label>"barks"||?"barks": click to present the word barks (8 spikes). If no Thought exists for it yet, the next free column is allocated to it.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>63</TargetNeuron>
@@ -937,7 +1021,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0863612</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>326</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -993,7 +1077,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"fur"</Label>
+      <Label>"fur"||?"fur": click to present the word fur (8 spikes). If no Thought exists for it yet, the next free column is allocated to it.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>64</TargetNeuron>
@@ -1026,7 +1110,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0889105</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>366</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -1072,7 +1156,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"tail"</Label>
+      <Label>"tail"||?"tail": click to present the word tail (8 spikes). If no Thought exists for it yet, the next free column is allocated to it.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -1110,7 +1194,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0903207</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>386</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -1151,7 +1235,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"animal"</Label>
+      <Label>"animal"||?"animal": click to present the word animal (8 spikes). If no Thought exists for it yet, the next free column is allocated to it.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -1230,7 +1314,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"motion"</Label>
+      <Label>"motion"||?"motion": click to present the word motion (8 spikes). If no Thought exists for it yet, the next free column is allocated to it.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>67</TargetNeuron>
@@ -1309,7 +1393,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"living thing"</Label>
+      <Label>"living thing"||?"living thing": click to present the word living thing (8 spikes). If no Thought exists for it yet, the next free column is allocated to it.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>68</TargetNeuron>
@@ -1388,7 +1472,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"growth"</Label>
+      <Label>"growth"||?"growth": click to present the word growth (8 spikes). If no Thought exists for it yet, the next free column is allocated to it.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>69</TargetNeuron>
@@ -1467,7 +1551,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"Input</Label>
+      <Label>"Input"||?Spare input. Rename it (keep the quotation marks) to add another word.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>70</TargetNeuron>
@@ -1546,7 +1630,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>"Input"</Label>
+      <Label>"Input"||?Spare input. Rename it (keep the quotation marks) to add another word.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>71</TargetNeuron>
@@ -1804,7 +1888,7 @@
       <Id>80</Id>
       <Synapses>
         <Synapse>
-          <Weight>1.0854065</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>287</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -1884,7 +1968,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0868385</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>347</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -1939,7 +2023,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.085873</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>307</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -2009,7 +2093,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0863829</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>327</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -2084,7 +2168,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0889322</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>367</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -2154,7 +2238,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0903424</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>387</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -2585,7 +2669,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>cat*</Label>
+      <Label>cat*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2604,7 +2688,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>dog*</Label>
+      <Label>dog*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2623,7 +2707,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>meows*</Label>
+      <Label>meows*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2642,7 +2726,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>barks*</Label>
+      <Label>barks*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2661,7 +2745,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>fur*</Label>
+      <Label>fur*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2680,7 +2764,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>tail*</Label>
+      <Label>tail*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2699,7 +2783,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>animal*</Label>
+      <Label>animal*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2718,7 +2802,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>motion*</Label>
+      <Label>motion*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2737,7 +2821,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>living thing*</Label>
+      <Label>living thing*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2756,7 +2840,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>growth*</Label>
+      <Label>growth*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2775,7 +2859,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>Input*</Label>
+      <Label>Input*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2794,7 +2878,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>Input*</Label>
+      <Label>Input*||?Target: marks this word as the target of a Relationship being taught (8 spikes).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>201</TargetNeuron>
@@ -2812,73 +2896,73 @@
       <Id>120</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>cat-out</Label>
+      <Label>cat-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>121</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>dog-out</Label>
+      <Label>dog-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>122</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>meows-out</Label>
+      <Label>meows-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>123</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>barks-out</Label>
+      <Label>barks-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>124</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>fur-out</Label>
+      <Label>fur-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>125</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>tail-out</Label>
+      <Label>tail-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>126</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>animal-out</Label>
+      <Label>animal-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>127</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>motion-out</Label>
+      <Label>motion-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>128</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>living thing-out</Label>
+      <Label>living thing-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>129</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>growth-out</Label>
+      <Label>growth-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>130</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Input-out</Label>
+      <Label>Input-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>131</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Input-out</Label>
+      <Label>Input-out||?Readout: lights when the network's answer includes this Thought.</Label>
     </Neuron>
     <Neuron>
       <Id>140</Id>
@@ -3169,13 +3253,44 @@
       </Synapses>
     </Neuron>
     <Neuron>
+      <Id>187</Id>
+      <Model>LIF</Model>
+      <AxonDelay>20</AxonDelay>
+      <Label>I||?Also teach the inverse: fires Inverse 20 ms later, so the reverse Relationship is learned automatically (e.g. after [dog has-attr fur] it teaches [fur is-attr-of dog]). The teaching shortcuts fire this for you.</Label>
+      <Synapses>
+        <Synapse>
+          <TargetNeuron>188</TargetNeuron>
+        </Synapse>
+      </Synapses>
+    </Neuron>
+    <Neuron>
       <Id>188</Id>
       <LeakRate>0</LeakRate>
-      <Label>Inverse</Label>
+      <Label>Inverse||?Inverse: swaps every word with its word* and every Relationship type with its inverse (is-a &lt;-&gt; has-inst, has-attr &lt;-&gt; is-attr-of), so the reverse Relationship is taught too.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>229</TargetNeuron>
         </Synapse>
+        <Synapse>
+          <TargetNeuron>230</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>249</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>250</TargetNeuron>
+        </Synapse>
+        <Synapse>
+          <TargetNeuron>189</TargetNeuron>
+        </Synapse>
+      </Synapses>
+    </Neuron>
+    <Neuron>
+      <Id>189</Id>
+      <Model>LIF</Model>
+      <AxonDelay>4</AxonDelay>
+      <Label>word\nswap||?Delays the word swap 4 ms after Inverse, so the old Relationship type (e.g. has-attr) has fully closed before the swapped words arrive. Without it, the network would also learn spurious Relationships such as [fur has-attr cat].</Label>
+      <Synapses>
         <Synapse>
           <TargetNeuron>145</TargetNeuron>
         </Synapse>
@@ -3248,27 +3363,12 @@
         <Synapse>
           <TargetNeuron>171</TargetNeuron>
         </Synapse>
-        <Synapse>
-          <TargetNeuron>230</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>249</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>250</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>269</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>270</TargetNeuron>
-        </Synapse>
       </Synapses>
     </Neuron>
     <Neuron>
       <Id>201</Id>
       <LeakRate>0</LeakRate>
-      <Label>Fire-Out</Label>
+      <Label>Fire-Out||?Fire-Out: any word* (target) fires this, opening the links from the targets to the In* neurons of their Thoughts.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>85</TargetNeuron>
@@ -3324,8 +3424,8 @@
       <Id>207</Id>
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
-      <AxonDelay>8</AxonDelay>
-      <Label>this</Label>
+      <AxonDelay>10</AxonDelay>
+      <Label>this||?this: click to enable for 10 spikes. Each active Thought passes its input (In) straight to its output (Out).</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>289</TargetNeuron>
@@ -3372,10 +3472,6 @@
           <Model>Gate</Model>
         </Synapse>
         <Synapse>
-          <TargetNeuron>227</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
           <TargetNeuron>309</TargetNeuron>
           <Model>Gate</Model>
         </Synapse>
@@ -3386,7 +3482,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>recur</Label>
+      <Label>recur||?recur: click to enable for 8 spikes. Each Thought's output feeds back to its input, so a result becomes the next source. This is what chains is-a inheritance.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>290</TargetNeuron>
@@ -3441,7 +3537,7 @@
     <Neuron>
       <Id>221</Id>
       <LeakRate>0</LeakRate>
-      <Label>Get-Col</Label>
+      <Label>Get-Col||?Get-Col: any input word fires this to ask for a Thought column.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>241</TargetNeuron>
@@ -3453,7 +3549,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>is-a</Label>
+      <Label>is-a||?is-a: click to enable for 8 spikes. Active Thoughts activate the Thoughts they are a kind of, e.g. dog -&gt; animal.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>291</TargetNeuron>
@@ -3514,7 +3610,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>has-inst</Label>
+      <Label>has-inst||?has-inst (has instance): the inverse of is-a, e.g. animal -&gt; dog. Click to enable for 8 spikes.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>292</TargetNeuron>
@@ -3572,6 +3668,7 @@
     </Neuron>
     <Neuron>
       <Id>229</Id>
+      <Label>to\nhas-inst||?Inverse swap: if is-a is on when Inverse fires, this switches is-a off and has-inst on.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -3585,6 +3682,7 @@
     <Neuron>
       <Id>230</Id>
       <LeakRate>0</LeakRate>
+      <Label>to\nis-a||?Inverse swap: if has-inst is on when Inverse fires, this switches has-inst off and is-a on.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -3598,7 +3696,7 @@
     <Neuron>
       <Id>241</Id>
       <LeakRate>0</LeakRate>
-      <Label>Request</Label>
+      <Label>Request||?Request: asks every column to allocate itself. Blocked by in-fired when the word already has a Thought, and by New-Col while an allocation is under way.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>242</TargetNeuron>
@@ -3646,7 +3744,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>9</AxonDelay>
-      <Label>New-Col</Label>
+      <Label>New-Col||?New-Col: an allocation is in progress. Opens the allocation links in the input rows and turns on "this" so the new Thought learns to drive its -out readout.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -3711,7 +3809,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>8</AxonDelay>
-      <Label>has-attr</Label>
+      <Label>has-attr||?has-attr (has attribute): active Thoughts activate their attributes, e.g. dog -&gt; fur. Click to enable for 8 spikes.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>293</TargetNeuron>
@@ -3772,7 +3870,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>6</AxonDelay>
-      <Label>is-attr-of</Label>
+      <Label>is-attr-of||?is-attr-of (is attribute of): the inverse of has-attr. Active attributes vote for the Thoughts that have them (recognition). Click to enable.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>294</TargetNeuron>
@@ -3831,6 +3929,7 @@
     <Neuron>
       <Id>249</Id>
       <LeakRate>0</LeakRate>
+      <Label>to\nis-attr-of||?Inverse swap: if has-attr is on when Inverse fires, this switches has-attr off and (after a short delay) is-attr-of on.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -3844,6 +3943,7 @@
     <Neuron>
       <Id>250</Id>
       <LeakRate>0</LeakRate>
+      <Label>to\nhas-attr||?Inverse swap: if is-attr-of is on when Inverse fires, this switches is-attr-of off and has-attr on.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>247</TargetNeuron>
@@ -3858,6 +3958,7 @@
       <Id>251</Id>
       <Model>LIF</Model>
       <AxonDelay>8</AxonDelay>
+      <Label>delay||?Delays the switch to is-attr-of during an Inverse swap.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>248</TargetNeuron>
@@ -3867,7 +3968,7 @@
     <Neuron>
       <Id>265</Id>
       <LeakRate>0</LeakRate>
-      <Label>in-fired</Label>
+      <Label>in-fired||?in-fired: an existing Thought responded to the input word, so no new column is needed. Blocks Request.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -3879,106 +3980,15 @@
     <Neuron>
       <Id>266</Id>
       <LeakRate>0</LeakRate>
-      <Label>out-fired</Label>
-    </Neuron>
-    <Neuron>
-      <Id>267</Id>
-      <Model>Burst</Model>
-      <LeakRate>4</LeakRate>
-      <AxonDelay>8</AxonDelay>
-      <Synapses>
-        <Synapse>
-          <TargetNeuron>269</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-      </Synapses>
-    </Neuron>
-    <Neuron>
-      <Id>268</Id>
-      <Model>Burst</Model>
-      <LeakRate>4</LeakRate>
-      <AxonDelay>8</AxonDelay>
-      <Synapses>
-        <Synapse>
-          <TargetNeuron>270</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>294</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>314</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>334</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>354</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>374</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>394</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>414</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>434</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>454</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>474</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>494</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>514</TargetNeuron>
-          <Model>Gate</Model>
-        </Synapse>
-      </Synapses>
-    </Neuron>
-    <Neuron>
-      <Id>269</Id>
-      <Synapses>
-        <Synapse>
-          <TargetNeuron>268</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <Weight>-1</Weight>
-          <TargetNeuron>267</TargetNeuron>
-        </Synapse>
-        <Synapse>
-          <TargetNeuron>270</TargetNeuron>
-        </Synapse>
-      </Synapses>
-    </Neuron>
-    <Neuron>
-      <Id>270</Id>
-      <LeakRate>0</LeakRate>
+      <Label>out-fired||?out-fired: some Thought produced an output.</Label>
     </Neuron>
     <Neuron>
       <Id>280</Id>
       <LeakRate>0</LeakRate>
-      <Label>Col0</Label>
+      <Label>Col0||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
-          <Weight>1.0900604</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>281</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -3991,6 +4001,7 @@
       <Id>281</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -4067,7 +4078,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act0</Label>
+      <Label>Act0||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>280</TargetNeuron>
@@ -4090,7 +4101,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De0</Label>
+      <Label>De0||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -4123,7 +4134,7 @@
       <Id>286</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In0</Label>
+      <Label>In0||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>265</TargetNeuron>
@@ -4201,7 +4212,7 @@
       <Id>287</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In0*</Label>
+      <Label>In0*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>290</TargetNeuron>
@@ -4220,7 +4231,7 @@
       <Id>288</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out0</Label>
+      <Label>Out0||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>290</TargetNeuron>
@@ -4239,7 +4250,7 @@
           <TargetNeuron>266</TargetNeuron>
         </Synapse>
         <Synapse>
-          <Weight>1.0854174</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>120</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -4308,6 +4319,7 @@
     </Neuron>
     <Neuron>
       <Id>291</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -4368,6 +4380,7 @@
     </Neuron>
     <Neuron>
       <Id>292</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -4428,6 +4441,7 @@
     </Neuron>
     <Neuron>
       <Id>293</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -4490,7 +4504,7 @@
       <Id>294</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec0</Label>
+      <Label>Rec0||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>288</TargetNeuron>
@@ -4543,10 +4557,10 @@
     </Neuron>
     <Neuron>
       <Id>300</Id>
-      <Label>Col1</Label>
+      <Label>Col1||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
-          <Weight>1.0900604</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>301</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -4559,6 +4573,7 @@
       <Id>301</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -4631,7 +4646,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act1</Label>
+      <Label>Act1||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>300</TargetNeuron>
@@ -4654,7 +4669,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De1</Label>
+      <Label>De1||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -4687,7 +4702,7 @@
       <Id>306</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In1</Label>
+      <Label>In1||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <Weight>0</Weight>
@@ -4765,7 +4780,7 @@
       <Id>307</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In1*</Label>
+      <Label>In1*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>310</TargetNeuron>
@@ -4784,7 +4799,7 @@
       <Id>308</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out1</Label>
+      <Label>Out1||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>310</TargetNeuron>
@@ -4813,7 +4828,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.090581</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>122</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -4872,6 +4887,7 @@
     </Neuron>
     <Neuron>
       <Id>311</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -4932,6 +4948,7 @@
     </Neuron>
     <Neuron>
       <Id>312</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -4992,6 +5009,7 @@
     </Neuron>
     <Neuron>
       <Id>313</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -5054,7 +5072,7 @@
       <Id>314</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec1</Label>
+      <Label>Rec1||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>308</TargetNeuron>
@@ -5107,10 +5125,10 @@
     </Neuron>
     <Neuron>
       <Id>320</Id>
-      <Label>Col2</Label>
+      <Label>Col2||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
-          <Weight>1.0900604</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>321</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -5123,6 +5141,7 @@
       <Id>321</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -5191,7 +5210,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act2</Label>
+      <Label>Act2||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>320</TargetNeuron>
@@ -5214,7 +5233,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De2</Label>
+      <Label>De2||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -5247,7 +5266,7 @@
       <Id>326</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In2</Label>
+      <Label>In2||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>265</TargetNeuron>
@@ -5325,7 +5344,7 @@
       <Id>327</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In2*</Label>
+      <Label>In2*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>330</TargetNeuron>
@@ -5344,7 +5363,7 @@
       <Id>328</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out2</Label>
+      <Label>Out2||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>330</TargetNeuron>
@@ -5378,7 +5397,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0907004</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>123</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -5432,6 +5451,7 @@
     </Neuron>
     <Neuron>
       <Id>331</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -5492,6 +5512,7 @@
     </Neuron>
     <Neuron>
       <Id>332</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -5552,6 +5573,7 @@
     </Neuron>
     <Neuron>
       <Id>333</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -5614,7 +5636,7 @@
       <Id>334</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec2</Label>
+      <Label>Rec2||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>328</TargetNeuron>
@@ -5667,10 +5689,10 @@
     </Neuron>
     <Neuron>
       <Id>340</Id>
-      <Label>Col3</Label>
+      <Label>Col3||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
-          <Weight>1.0900604</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>341</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -5683,6 +5705,7 @@
       <Id>341</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -5747,7 +5770,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act3</Label>
+      <Label>Act3||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>340</TargetNeuron>
@@ -5770,7 +5793,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De3</Label>
+      <Label>De3||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -5803,7 +5826,7 @@
       <Id>346</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In3</Label>
+      <Label>In3||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>265</TargetNeuron>
@@ -5881,7 +5904,7 @@
       <Id>347</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In3*</Label>
+      <Label>In3*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>350</TargetNeuron>
@@ -5900,7 +5923,7 @@
       <Id>348</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out3</Label>
+      <Label>Out3||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>350</TargetNeuron>
@@ -5924,7 +5947,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.0869086</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>121</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -5988,6 +6011,7 @@
     </Neuron>
     <Neuron>
       <Id>351</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -6048,6 +6072,7 @@
     </Neuron>
     <Neuron>
       <Id>352</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -6108,6 +6133,7 @@
     </Neuron>
     <Neuron>
       <Id>353</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -6170,7 +6196,7 @@
       <Id>354</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec3</Label>
+      <Label>Rec3||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>348</TargetNeuron>
@@ -6223,10 +6249,10 @@
     </Neuron>
     <Neuron>
       <Id>360</Id>
-      <Label>Col4</Label>
+      <Label>Col4||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
-          <Weight>1.0900604</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>361</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -6239,6 +6265,7 @@
       <Id>361</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -6299,7 +6326,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act4</Label>
+      <Label>Act4||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>360</TargetNeuron>
@@ -6322,7 +6349,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De4</Label>
+      <Label>De4||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -6355,7 +6382,7 @@
       <Id>366</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In4</Label>
+      <Label>In4||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>265</TargetNeuron>
@@ -6433,7 +6460,7 @@
       <Id>367</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In4*</Label>
+      <Label>In4*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>370</TargetNeuron>
@@ -6452,7 +6479,7 @@
       <Id>368</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out4</Label>
+      <Label>Out4||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>370</TargetNeuron>
@@ -6491,7 +6518,7 @@
           <Model>Hebbian3</Model>
         </Synapse>
         <Synapse>
-          <Weight>1.088943</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>124</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -6540,6 +6567,7 @@
     </Neuron>
     <Neuron>
       <Id>371</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -6600,6 +6628,7 @@
     </Neuron>
     <Neuron>
       <Id>372</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -6660,6 +6689,7 @@
     </Neuron>
     <Neuron>
       <Id>373</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -6722,7 +6752,7 @@
       <Id>374</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec4</Label>
+      <Label>Rec4||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>368</TargetNeuron>
@@ -6775,10 +6805,10 @@
     </Neuron>
     <Neuron>
       <Id>380</Id>
-      <Label>Col5</Label>
+      <Label>Col5||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
-          <Weight>1.0903533</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>381</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -6791,6 +6821,7 @@
       <Id>381</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -6847,7 +6878,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act5</Label>
+      <Label>Act5||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>380</TargetNeuron>
@@ -6870,7 +6901,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De5</Label>
+      <Label>De5||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -6903,7 +6934,7 @@
       <Id>386</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In5</Label>
+      <Label>In5||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>265</TargetNeuron>
@@ -6981,7 +7012,7 @@
       <Id>387</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In5*</Label>
+      <Label>In5*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>390</TargetNeuron>
@@ -7000,7 +7031,7 @@
       <Id>388</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out5</Label>
+      <Label>Out5||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>390</TargetNeuron>
@@ -7009,7 +7040,7 @@
           <TargetNeuron>266</TargetNeuron>
         </Synapse>
         <Synapse>
-          <Weight>1.0903533</Weight>
+          <Weight>0.2</Weight>
           <TargetNeuron>125</TargetNeuron>
           <Model>Hebbian3</Model>
         </Synapse>
@@ -7088,6 +7119,7 @@
     </Neuron>
     <Neuron>
       <Id>391</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -7148,6 +7180,7 @@
     </Neuron>
     <Neuron>
       <Id>392</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -7208,6 +7241,7 @@
     </Neuron>
     <Neuron>
       <Id>393</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -7270,7 +7304,7 @@
       <Id>394</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec5</Label>
+      <Label>Rec5||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>388</TargetNeuron>
@@ -7323,7 +7357,7 @@
     </Neuron>
     <Neuron>
       <Id>400</Id>
-      <Label>Col6</Label>
+      <Label>Col6||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -7339,6 +7373,7 @@
       <Id>401</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -7391,7 +7426,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act6</Label>
+      <Label>Act6||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>400</TargetNeuron>
@@ -7414,7 +7449,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De6</Label>
+      <Label>De6||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -7447,7 +7482,7 @@
       <Id>406</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In6</Label>
+      <Label>In6||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>265</TargetNeuron>
@@ -7525,7 +7560,7 @@
       <Id>407</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In6*</Label>
+      <Label>In6*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>410</TargetNeuron>
@@ -7544,7 +7579,7 @@
       <Id>408</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out6</Label>
+      <Label>Out6||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>410</TargetNeuron>
@@ -7632,6 +7667,7 @@
     </Neuron>
     <Neuron>
       <Id>411</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -7692,6 +7728,7 @@
     </Neuron>
     <Neuron>
       <Id>412</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -7752,6 +7789,7 @@
     </Neuron>
     <Neuron>
       <Id>413</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -7814,7 +7852,7 @@
       <Id>414</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec6</Label>
+      <Label>Rec6||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>408</TargetNeuron>
@@ -7867,7 +7905,7 @@
     </Neuron>
     <Neuron>
       <Id>420</Id>
-      <Label>Col7</Label>
+      <Label>Col7||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -7883,6 +7921,7 @@
       <Id>421</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -7931,7 +7970,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act7</Label>
+      <Label>Act7||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>420</TargetNeuron>
@@ -7954,7 +7993,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De7</Label>
+      <Label>De7||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -7987,7 +8026,7 @@
       <Id>426</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In7</Label>
+      <Label>In7||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>265</TargetNeuron>
@@ -8065,7 +8104,7 @@
       <Id>427</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In7*</Label>
+      <Label>In7*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>430</TargetNeuron>
@@ -8084,7 +8123,7 @@
       <Id>428</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out7</Label>
+      <Label>Out7||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>430</TargetNeuron>
@@ -8172,6 +8211,7 @@
     </Neuron>
     <Neuron>
       <Id>431</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -8232,6 +8272,7 @@
     </Neuron>
     <Neuron>
       <Id>432</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -8292,6 +8333,7 @@
     </Neuron>
     <Neuron>
       <Id>433</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -8354,7 +8396,7 @@
       <Id>434</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec7</Label>
+      <Label>Rec7||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>428</TargetNeuron>
@@ -8407,7 +8449,7 @@
     </Neuron>
     <Neuron>
       <Id>440</Id>
-      <Label>Col8</Label>
+      <Label>Col8||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -8423,6 +8465,7 @@
       <Id>441</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -8467,7 +8510,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act8</Label>
+      <Label>Act8||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>440</TargetNeuron>
@@ -8490,7 +8533,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De8</Label>
+      <Label>De8||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -8523,7 +8566,7 @@
       <Id>446</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In8</Label>
+      <Label>In8||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>265</TargetNeuron>
@@ -8601,7 +8644,7 @@
       <Id>447</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In8*</Label>
+      <Label>In8*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>450</TargetNeuron>
@@ -8620,7 +8663,7 @@
       <Id>448</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out8</Label>
+      <Label>Out8||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>450</TargetNeuron>
@@ -8708,6 +8751,7 @@
     </Neuron>
     <Neuron>
       <Id>451</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -8768,6 +8812,7 @@
     </Neuron>
     <Neuron>
       <Id>452</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -8828,6 +8873,7 @@
     </Neuron>
     <Neuron>
       <Id>453</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -8890,7 +8936,7 @@
       <Id>454</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec8</Label>
+      <Label>Rec8||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>448</TargetNeuron>
@@ -8943,7 +8989,7 @@
     </Neuron>
     <Neuron>
       <Id>460</Id>
-      <Label>Col9</Label>
+      <Label>Col9||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -8959,6 +9005,7 @@
       <Id>461</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -8999,7 +9046,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act9</Label>
+      <Label>Act9||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>460</TargetNeuron>
@@ -9022,7 +9069,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De9</Label>
+      <Label>De9||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -9055,7 +9102,7 @@
       <Id>466</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In9</Label>
+      <Label>In9||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>265</TargetNeuron>
@@ -9133,7 +9180,7 @@
       <Id>467</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In9*</Label>
+      <Label>In9*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>470</TargetNeuron>
@@ -9152,7 +9199,7 @@
       <Id>468</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out9</Label>
+      <Label>Out9||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>470</TargetNeuron>
@@ -9240,6 +9287,7 @@
     </Neuron>
     <Neuron>
       <Id>471</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -9300,6 +9348,7 @@
     </Neuron>
     <Neuron>
       <Id>472</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -9360,6 +9409,7 @@
     </Neuron>
     <Neuron>
       <Id>473</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -9422,7 +9472,7 @@
       <Id>474</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec9</Label>
+      <Label>Rec9||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>468</TargetNeuron>
@@ -9475,7 +9525,7 @@
     </Neuron>
     <Neuron>
       <Id>480</Id>
-      <Label>Col10</Label>
+      <Label>Col10||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -9491,6 +9541,7 @@
       <Id>481</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -9527,7 +9578,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act10</Label>
+      <Label>Act10||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>480</TargetNeuron>
@@ -9550,7 +9601,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De10</Label>
+      <Label>De10||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -9583,7 +9634,7 @@
       <Id>486</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In10</Label>
+      <Label>In10||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>265</TargetNeuron>
@@ -9661,7 +9712,7 @@
       <Id>487</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In10*</Label>
+      <Label>In10*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>490</TargetNeuron>
@@ -9680,7 +9731,7 @@
       <Id>488</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out10</Label>
+      <Label>Out10||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>490</TargetNeuron>
@@ -9768,6 +9819,7 @@
     </Neuron>
     <Neuron>
       <Id>491</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -9828,6 +9880,7 @@
     </Neuron>
     <Neuron>
       <Id>492</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -9888,6 +9941,7 @@
     </Neuron>
     <Neuron>
       <Id>493</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -9950,7 +10004,7 @@
       <Id>494</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec10</Label>
+      <Label>Rec10||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>488</TargetNeuron>
@@ -10003,7 +10057,7 @@
     </Neuron>
     <Neuron>
       <Id>500</Id>
-      <Label>Col11</Label>
+      <Label>Col11||?Col: receives Request. If this column is still free, it allocates itself (rows below).</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -10019,6 +10073,7 @@
       <Id>501</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
+      <Label>alloc\n'd||?Allocated: once this column holds a Thought, this fires with Col and blocks re-allocation.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -10051,7 +10106,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>7</AxonDelay>
-      <Label>Act11</Label>
+      <Label>Act11||?Act: allocates this column to the word being presented. Its Learn synapses bind the word to In and In*.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>500</TargetNeuron>
@@ -10074,7 +10129,7 @@
       <Model>Burst</Model>
       <LeakRate>4</LeakRate>
       <AxonDelay>5</AxonDelay>
-      <Label>De11</Label>
+      <Label>De11||?De: click to forget. Its negative Learn synapses erase what this Thought has learned and free the column.</Label>
       <Synapses>
         <Synapse>
           <Weight>-1</Weight>
@@ -10107,7 +10162,7 @@
       <Id>506</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In11</Label>
+      <Label>In11||?In: this Thought is active (its word was presented, or recur fed its output back). Drives whichever Relationship rows below are enabled.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>265</TargetNeuron>
@@ -10185,7 +10240,7 @@
       <Id>507</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>In11*</Label>
+      <Label>In11*||?In*: this Thought is the target of a Relationship being taught. Its Learn synapse makes Out learn from the active Relationship row of the source Thought.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>510</TargetNeuron>
@@ -10204,7 +10259,7 @@
       <Id>508</Id>
       <Model>LIF</Model>
       <LeakRate>0.3</LeakRate>
-      <Label>Out11</Label>
+      <Label>Out11||?Out: this Thought is the result. Lights its -out readout.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>510</TargetNeuron>
@@ -10292,6 +10347,7 @@
     </Neuron>
     <Neuron>
       <Id>511</Id>
+      <Label>is-a||?is-a row: when "is-a" is on, In activates the Out of each Thought this one is a kind of.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -10352,6 +10408,7 @@
     </Neuron>
     <Neuron>
       <Id>512</Id>
+      <Label>has-\ninst||?has-inst row: when "has-inst" is on, In activates the Out of each instance of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -10412,6 +10469,7 @@
     </Neuron>
     <Neuron>
       <Id>513</Id>
+      <Label>has-\nattr||?has-attr row: when "has-attr" is on, In activates the Out of each attribute of this Thought.</Label>
       <Synapses>
         <Synapse>
           <Weight>0.2</Weight>
@@ -10474,7 +10532,7 @@
       <Id>514</Id>
       <Model>LIF</Model>
       <LeakRate>0.005</LeakRate>
-      <Label>Rec11</Label>
+      <Label>Rec11||?Rec: recognition. Collects evidence from the In of attribute Thoughts. When is-attr-of is on, the best match fires Out. Rec neurons in different columns suppress each other.</Label>
       <Synapses>
         <Synapse>
           <TargetNeuron>508</TargetNeuron>

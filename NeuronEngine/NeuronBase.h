@@ -31,6 +31,7 @@ namespace NeuronEngine
 		float leakRate = 0.1f; //used only by LIF model
 		int nextFiring = 0; //used only by Random model && continuous model
 		long long lastFired = 0; //timestamp of last firing
+		bool learnControlled = false; //true if this neuron has an incoming positive Learn synapse, so its Hebbian inputs change only by forced learning
 		int id = -1; //an illegal value which will trap
 		wchar_t* label = NULL;
 		int axonDelay = 0;

@@ -731,7 +731,7 @@ namespace BrainSimulator
         //public static string webURL = "https://futureai1stg.wpenginepowered.com";
         private void MenuItemHelp_Click(object sender, RoutedEventArgs e)
         {
-            OpenLocalHelp("GettingStarted0.html");
+            OpenLocalHelp(Help.GettingStartedPage);
         }
 
         private Help helpWindow;
@@ -771,7 +771,7 @@ namespace BrainSimulator
 
         private void MenuItemOnlineHelp_Click(object sender, RoutedEventArgs e)
         {
-            OpenLocalHelp("UI.html");
+            OpenLocalHelp(Help.ContentsPage);
         }
 
         private void MenuItemOnlineBugs_Click(object sender, RoutedEventArgs e)

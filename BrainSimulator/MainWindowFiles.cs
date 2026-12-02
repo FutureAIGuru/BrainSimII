@@ -31,7 +31,7 @@ namespace BrainSimulator
                     return path;
             }
 
-            return Path.Combine(applicationFolder, "Networks", "BasicNeurons.xml");
+            return Path.Combine(applicationFolder, "Networks", "Basic Neurons.xml");
         }
 
         private async void LoadFile(string fileName)

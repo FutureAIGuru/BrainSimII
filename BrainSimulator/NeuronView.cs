@@ -137,8 +137,8 @@ namespace BrainSimulator
                     string theToolTip = n.ToolTip;
                     if (theToolTip != "")
                     {
-                        fillableCircle.ToolTip = new ToolTip { Content = theToolTip };
-                        tb.ToolTip = new ToolTip { Content = theToolTip };
+                        fillableCircle.ToolTip = WrappedToolTip(theToolTip);
+                        tb.ToolTip = WrappedToolTip(theToolTip);
                     }
 
                     //now set up the label(s)
@@ -146,7 +146,7 @@ namespace BrainSimulator
                     tb.Foreground = Brushes.White;
 
                     string[] labelParts = theLabel.Split("\r");
-                    //labelParts[0] = labelParts[0].Replace("\\r","\r");  to enable the user to type in \r
+                    labelParts[0] = labelParts[0].Replace("\\n", "\n");  //a typed "\n" in a label displays as a line break
                     tb.Inlines.Add(new Run(labelParts[0]) {FontWeight=FontWeights.Bold,FontSize= dp.NeuronDisplaySize * .185 });
                     if (labelParts.Length > 1)
                     {
@@ -205,16 +205,22 @@ namespace BrainSimulator
                 string theToolTip = n.ToolTip;
                 if (theToolTip != "")
                 {
-                    r.ToolTip = new ToolTip { Content = theToolTip };
-                    tb.ToolTip = new ToolTip { Content = theToolTip };
+                    r.ToolTip = WrappedToolTip(theToolTip);
+                    tb.ToolTip = WrappedToolTip(theToolTip);
                 }
-                tb.Text = theLabel;
+                tb.Text = theLabel.Replace("\\n", "\n");
                 tb.SetValue(NeuronIDProperty, n.id);
                 tb.SetValue(NeuronArrayView.ShapeType, NeuronArrayView.shapeType.Neuron);
             }
             r.SetValue(NeuronIDProperty,n.id);
             r.SetValue(NeuronArrayView.ShapeType, NeuronArrayView.shapeType.Neuron);
             return r;
+        }
+
+        //long tooltips wrap to a narrow box so they don't cover much of the network
+        static ToolTip WrappedToolTip(string text)
+        {
+            return new ToolTip { Content = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, MaxWidth = 280 } };
         }
 
         public static string GetNeuronLabel(Neuron n)

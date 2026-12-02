@@ -88,10 +88,11 @@
                 <Separator />
                 <MenuItem Header="Recent" x:Name="MRUListMenu">
                 </MenuItem>
-                <MenuItem Header="Library">
-                    <MenuItem Header="BasicNeurons" Click="buttonLoad_Click"/>
-                    <MenuItem Header="HebbianSynapses" Click="buttonLoad_Click"/>
-                    <MenuItem Header="ColorIdentifier" Click="buttonLoad_Click"/>
+                <MenuItem Header="Library" x:Name="LibraryMenu">
+                    <MenuItem Header="Basic Neurons" Click="buttonLoad_Click"/>
+                    <MenuItem Header="Hebbian Synapses" Click="buttonLoad_Click"/>
+                    <MenuItem Header="Color Identifier" Click="buttonLoad_Click"/>
+                    <MenuItem Header="Atomic Thought Recognition" Click="buttonLoad_Click"/>
                     <MenuItem Header="SimVision" Click="buttonLoad_Click"/>
                     <MenuItem Header="Perception" Click="buttonLoad_Click"/>
                     <MenuItem Header="Imagination" Click="buttonLoad_Click"/>

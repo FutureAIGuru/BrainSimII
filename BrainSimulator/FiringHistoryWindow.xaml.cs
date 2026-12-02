@@ -119,7 +119,8 @@ namespace BrainSimulator
                             pl.Points.Add(new Point(X + 4.2 * xDelta, yPos3));
                             pl.Points.Add(new Point(X + 6 * xDelta, yPos2));
                             pl.Points.Add(new Point(X + 9 * xDelta, yPos0));
-                            j += refractoryPeriod-2;
+                            if (refractoryPeriod > 1)
+                                  j += refractoryPeriod-2;
                             //pc.Add(new Point(X, yPosLastValue));
                             //pc.Add(new Point(X + xDelta, yPos1));
                             //pc.Add(new Point(X + 2 * xDelta, yPos2));
@@ -186,7 +187,73 @@ namespace BrainSimulator
                         StrokeThickness = 2,
                     });
                 }
+                if (sampleCount > 0)
+                    DrawTimeScale(xScale);
             }
+        }
+
+        //Draws a time-scale bar like  |-----20ms-----|  at the bottom of the window
+        private void DrawTimeScale(double pixelsPerCycle)
+        {
+            //Refractory 0 or 1 => 4ms/cycle, 4 => 1ms/cycle (i.e. 4ms / refractory period)
+            int refractory = MainWindow.theNeuronArray.RefractoryDelay;
+            double msPerCycle = refractory <= 1 ? 4.0 : 4.0 / refractory;
+            double pixelsPerMs = pixelsPerCycle / msPerCycle;
+            if (pixelsPerMs <= 0 || double.IsInfinity(pixelsPerMs) || double.IsNaN(pixelsPerMs)) return;
+
+            //choose a "nice" duration so the bar is a reasonable length at the current zoom
+            double targetPixels = Math.Min(200, theCanvas2.ActualWidth / 3);
+            double[] niceValues = { 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000 };
+            double ms = niceValues[0];
+            foreach (double v in niceValues)
+            {
+                ms = v;
+                if (v * pixelsPerMs >= targetPixels) break;
+            }
+            double barLength = ms * pixelsPerMs;
+
+            string text = ms >= 1000 ? (ms / 1000).ToString() + "s" : ms.ToString() + "ms";
+            TextBlock tb = new TextBlock
+            {
+                Text = text,
+                Foreground = Brushes.White,
+                FontSize = 14,
+                FontWeight = FontWeights.Bold,
+            };
+            tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            double textWidth = tb.DesiredSize.Width;
+            double textHeight = tb.DesiredSize.Height;
+
+            double margin = 20;
+            double yCenter = theCanvas2.ActualHeight - SystemParameters.HorizontalScrollBarHeight - 15;
+            double xLeft = theCanvas2.ActualWidth - SystemParameters.VerticalScrollBarWidth - margin - barLength;
+            if (xLeft < margin) xLeft = margin;
+            double xRight = xLeft + barLength;
+            double xMid = (xLeft + xRight) / 2;
+            double gap = textWidth / 2 + 4;
+            double tickHalf = 7;
+
+            void AddLine(double x1, double y1, double x2, double y2)
+            {
+                theCanvas2.Children.Add(new Line
+                {
+                    X1 = x1, Y1 = y1, X2 = x2, Y2 = y2,
+                    Stroke = Brushes.White,
+                    StrokeThickness = 2,
+                    IsHitTestVisible = false,
+                });
+            }
+            AddLine(xLeft, yCenter - tickHalf, xLeft, yCenter + tickHalf);
+            AddLine(xRight, yCenter - tickHalf, xRight, yCenter + tickHalf);
+            if (barLength / 2 > gap)
+            {
+                AddLine(xLeft, yCenter, xMid - gap, yCenter);
+                AddLine(xMid + gap, yCenter, xRight, yCenter);
+            }
+            tb.IsHitTestVisible = false;
+            Canvas.SetLeft(tb, xMid - textWidth / 2);
+            Canvas.SetTop(tb, yCenter - textHeight / 2);
+            theCanvas2.Children.Add(tb);
         }
 
         private void L_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)

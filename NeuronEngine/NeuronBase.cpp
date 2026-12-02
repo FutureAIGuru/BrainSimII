@@ -449,6 +449,9 @@ namespace NeuronEngine
 				SynapseBase s = synapses->at(i);
 				if (s.GetModel() == SynapseBase::modelType::Gate) continue;
 				if (s.GetModel() == SynapseBase::modelType::Learn) continue;
+				//a Hebbian3 synapse at or below its resting weight (0.2) has learned nothing and carries no signal;
+				//otherwise many untrained synapses firing together add up and fire every target
+				if (s.GetModel() == SynapseBase::modelType::Hebbian3 && s.GetWeight() >= 0 && s.GetWeight() <= 0.2f) continue;
 				NeuronBase* nTarget = s.GetTarget();
 				//vectorLock = 0;
 				if (nTarget != this && nTarget->IsGated(cycle)) continue; //checking a self-reference causes a deadlock
@@ -621,25 +624,12 @@ namespace NeuronEngine
 					if (nTarget->GetLastFired() == cycle && s.GetWeight() < -.5)
 						forceUnLearning = true;
 				}
-				if (s.GetModel() == SynapseBase::modelType::Hebbian3)
-				{
-					float rateOfForgetting = .00001f;
-					float currentWeight = s.GetWeight();
-					float pctChange = rateOfForgetting;
-					float newWeight = currentWeight - currentWeight * pctChange;
-					if (newWeight < .2f) newWeight = .2f;
-					synapsesFrom->at(i).SetWeight(newWeight);
-					//update the reverse entry
-					NeuronBase* nTarget = s.GetTarget();
-					for (int j = 0; j < nTarget->synapses->size(); j++)
-					{
-						if (nTarget->synapses->at(j).GetTarget() == this)
-							nTarget->synapses->at(j).SetWeight(newWeight);
-					}
-				}
+				//Hebbian3 weights no longer decay over time: the rate was per cycle, so at high engine speed
+				//learned weights faded in seconds. Weights come down only through timing-based weakening.
 			}
 			vectorLock = 0;
 		}
+		learnControlled = incomingLearnSynapse;
 		//fall through and learn if forceLearning or this neuron fired
 		if (!forceLearning && !forceUnLearning && cycle != GetLastFired()) return;
 		if (incomingLearnSynapse && !forceLearning && !forceUnLearning) return;
@@ -657,7 +647,9 @@ namespace NeuronEngine
 				{
 					//
 					int deltaFiring = cycle - nTarget->GetLastFired();
-					if ((deltaFiring > 0 && deltaFiring < 4))
+					//a target with a Learn input never does normal (timing-based) strengthening, so it must not do
+					//timing-based weakening either; otherwise every burst of input erodes what was learned
+					if ((deltaFiring > 0 && deltaFiring < 4) && !nTarget->learnControlled)
 					{
 						//target fired first, decrease the weight
 						float currentWeight = s.GetWeight();
@@ -697,7 +689,7 @@ namespace NeuronEngine
 						//Source fired first, increase the weight
 						float currentWeight = s.GetWeight();
 						if (deltaFiring == 0) deltaFiring = 1;
-						if (forceLearning) deltaFiring = 2;
+						if (forceLearning) deltaFiring = 1; //doubles the weight: 0.2->0.4->0.8->1.1 (max) in 3 coincidences
 						if (forceUnLearning) deltaFiring = -1;
 						float pctChange = .5f / deltaFiring;
 						float newWeight = currentWeight / (1 - pctChange);

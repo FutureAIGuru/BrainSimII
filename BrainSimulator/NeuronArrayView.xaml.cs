@@ -311,6 +311,8 @@ namespace BrainSimulator
                             {
                                 n = theNeuronArray.GetCompleteNeuron(neuronID);
                             }
+                            if (n.model == Neuron.modelType.Color)
+                            { }
                             UIElement l = NeuronView.GetNeuronView(n, this, out TextBlock lbl);
                             if (l != null)
                             {
@@ -506,7 +508,7 @@ namespace BrainSimulator
                             if ((synapse.model == Synapse.modelType.Hebbian3 || 
                                 synapse.model == Synapse.modelType.Hebbian2 ||
                                 synapse.model == Synapse.modelType.Hebbian1)
-                                && dp.NeuronDisplaySize > 75 && synapse.weight != .2f && synapse.weight != 0)
+                                && dp.NeuronDisplaySize >= 62 && synapse.weight != .2f && synapse.weight != 0)
                             {
                                 var graph = SynapseView.GetWeightBargraph(pStart, pTarget,
                                     n.id,synapse.targetNeuron, synapse.weight,synapse.model);

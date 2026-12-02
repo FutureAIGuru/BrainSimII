@@ -111,8 +111,18 @@ namespace BrainSimulator.Modules
             mv.GetNeuronAt(5, 0).AddSynapse(mv.GetNeuronAt(3, 0).id, 1);
             mv.GetNeuronAt(6, 0).AddSynapse(mv.GetNeuronAt(0, 0).id, 1);
 
-            theNeuronArray.GetNeuron("Inverse").AddSynapse(mv.GetNeuronAt(5, 0).id, 1);
-            theNeuronArray.GetNeuron("Inverse").AddSynapse(mv.GetNeuronAt(6, 0).id, 1);
+            //the word swap is driven through a delay neuron (if present) so the old Relationship type
+            //has closed before the swapped words arrive; a direct path from Inverse would swap the words twice
+            Neuron nInverse = theNeuronArray.GetNeuron("Inverse");
+            Neuron nSwap = theNeuronArray.GetNeuron("word\\nswap") ?? nInverse;
+            if (nSwap == null) return;
+            if (nInverse != null && nSwap != nInverse)
+            {
+                nInverse.DeleteSynapse(mv.GetNeuronAt(5, 0).id);
+                nInverse.DeleteSynapse(mv.GetNeuronAt(6, 0).id);
+            }
+            nSwap.AddSynapse(mv.GetNeuronAt(5, 0).id, 1);
+            nSwap.AddSynapse(mv.GetNeuronAt(6, 0).id, 1);
         }
 
 

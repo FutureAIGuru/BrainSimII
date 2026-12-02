@@ -1,4 +1,4 @@
-﻿//
+//
 // Copyright (c) Charles Simon. All rights reserved.  
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 //  
@@ -66,6 +66,8 @@ namespace BrainSimulator
 
         public ProgressDialog progressDialog;
 
+        private bool initializingWindow = true;
+
         public MainWindow()
         {
             //this puts up a dialog on unhandled exceptions
@@ -93,6 +95,16 @@ namespace BrainSimulator
             //throw new FileNotFoundException();
 
             InitializeComponent();
+#if STORE_BUILD
+            // Store releases use Store-managed updates and omit the Discord link.
+            menuJoinDiscord.Visibility = Visibility.Collapsed;
+            menuCheckUpdates.Visibility = Visibility.Collapsed;
+            // Store releases ship only the demos which support the Atomic Thoughts book.
+            string[] storeDemos = { "Basic Neurons", "Hebbian Synapses", "Color Identifier", "Atomic Thought Recognition" };
+            foreach (object item in LibraryMenu.Items)
+                if (item is MenuItem mi && Array.IndexOf(storeDemos, mi.Header as string) < 0)
+                    mi.Visibility = Visibility.Collapsed;
+#endif
             
             engineThread.Priority = ThreadPriority.Lowest;
 
@@ -122,7 +134,10 @@ namespace BrainSimulator
                 Properties.Settings.Default.UpgradeRequired = false;
                 Properties.Settings.Default.Save();
             }
+#if !STORE_BUILD
             CheckForVersionUpdate();
+#endif
+            initializingWindow = false;
 
         }
 

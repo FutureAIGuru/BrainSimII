@@ -705,8 +705,9 @@ namespace BrainSimulator
 
         public static Type[] GetArrayOfModuleTypes()
         {
-            var listOfBs = (from domainAssembly in AppDomain.CurrentDomain.GetAssemblies()
-                            from assemblyType in domainAssembly.GetTypes()
+            //all modules live in this assembly; scanning every loaded assembly can throw
+            //ReflectionTypeLoadException when some unrelated assembly has a type that can't be loaded
+            var listOfBs = (from assemblyType in typeof(ModuleBase).Assembly.GetTypes()
                             where typeof(ModuleBase).IsAssignableFrom(assemblyType)
                             orderby assemblyType.Name
                             select assemblyType

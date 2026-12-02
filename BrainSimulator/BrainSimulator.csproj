@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
@@ -14,6 +14,8 @@
         <ApplicationIcon>Iconsmall.ico</ApplicationIcon>
         <SourceRevisionId>build$([System.DateTime]::UtcNow.ToString("yyyyMMddHHmmss"))</SourceRevisionId>
         <PackageIcon>iconsmall.ico</PackageIcon>
+        <Configurations>Debug;Release;Store</Configurations>
+        <Platforms>AnyCPU;x64</Platforms>
     </PropertyGroup>
 
     <ItemGroup>
@@ -32,17 +34,18 @@
         <None Remove="favicon.ico" />
         <None Remove="Networks\3DSim.xml" />
         <None Remove="Networks\BabyTalk.xml" />
-        <None Remove="Networks\BasicNeurons.xml" />
-        <None Remove="Networks\ColorIdentifier.xml" />
+        <None Remove="Networks\Basic Neurons.xml" />
+        <None Remove="Networks\Color Identifier.xml" />
         <None Remove="Networks\Commands.txt" />
         <None Remove="Networks\GameOfLife.xml" />
-        <None Remove="Networks\HebbianSynapses.xml" />
+        <None Remove="Networks\Hebbian Synapses.xml" />
         <None Remove="Networks\Imagination.xml" />
         <None Remove="Networks\Maze.xml" />
         <None Remove="Networks\ModuleDescriptions.xml" />
         <None Remove="Networks\NeuralGraph.xml" />
         <None Remove="Networks\ObjectMotion.xml" />
         <None Remove="Networks\Perception.xml" />
+        <None Remove="Networks\Atomic Thought Recognition.xml" />
         <None Remove="Networks\Sallie.xml" />
         <None Remove="Networks\SimVision.xml" />
         <None Remove="Networks\SpeechTest.xml" />
@@ -141,169 +144,172 @@
         <Content Include="bsicon.ico" />
         <Content Include="favicon.ico" />
         <Content Include="Iconsmall.ico" />
-        <Content Include="Networks\3DSim.xml">
+        <Content Include="Networks\3DSim.xml" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\BabyTalk.xml">
+        <Content Include="Networks\BabyTalk.xml" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\BasicNeurons.xml">
+        <Content Include="Networks\Basic Neurons.xml">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\ColorIdentifier.xml">
+        <Content Include="Networks\Color Identifier.xml">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\Commands.txt">
+        <Content Include="Networks\Commands.txt" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\GameOfLife.xml">
+        <Content Include="Networks\GameOfLife.xml" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\HebbianSynapses.xml">
+        <Content Include="Networks\Hebbian Synapses.xml">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\Imagination.xml">
+        <Content Include="Networks\Imagination.xml" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\Maze.xml">
+        <Content Include="Networks\Maze.xml" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
         <Content Include="Networks\ModuleDescriptions.xml">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\NeuralGraph.xml">
+        <Content Include="Networks\NeuralGraph.xml" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\ObjectMotion.xml">
+        <Content Include="Networks\ObjectMotion.xml" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\Perception.xml">
+        <Content Include="Networks\Perception.xml" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\Sallie.xml">
+        <Content Include="Networks\Atomic Thought Recognition.xml">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Networks\Sallie.xml" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\SimVision.xml">
+        <Content Include="Networks\SimVision.xml" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\SpeechTest.xml">
+        <Content Include="Networks\SpeechTest.xml" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Blank.png">
+        <Content Include="Networks\TestData\Blank.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Motion\1 One Triangle.png">
+        <Content Include="Networks\TestData\Motion\1 One Triangle.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Motion\2 two triangles .png">
+        <Content Include="Networks\TestData\Motion\2 two triangles .png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Motion\3 Three triangle.png">
+        <Content Include="Networks\TestData\Motion\3 Three triangle.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Motion\4 Three triangle Center Moved.png">
+        <Content Include="Networks\TestData\Motion\4 Three triangle Center Moved.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Motion\Three triangle (R1).png">
+        <Content Include="Networks\TestData\Motion\Three triangle (R1).png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Motion\Three triangle (Z1).png">
+        <Content Include="Networks\TestData\Motion\Three triangle (Z1).png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\1.png">
+        <Content Include="Networks\TestData\Relationships\1.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\1.txt">
+        <Content Include="Networks\TestData\Relationships\1.txt" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\2.png">
+        <Content Include="Networks\TestData\Relationships\2.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\2.txt">
+        <Content Include="Networks\TestData\Relationships\2.txt" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\3.png">
+        <Content Include="Networks\TestData\Relationships\3.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\3.txt">
+        <Content Include="Networks\TestData\Relationships\3.txt" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\4.png">
+        <Content Include="Networks\TestData\Relationships\4.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\4.txt">
+        <Content Include="Networks\TestData\Relationships\4.txt" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\5.png">
+        <Content Include="Networks\TestData\Relationships\5.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\5.txt">
+        <Content Include="Networks\TestData\Relationships\5.txt" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\6.png">
+        <Content Include="Networks\TestData\Relationships\6.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\6.txt">
+        <Content Include="Networks\TestData\Relationships\6.txt" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\8.png">
+        <Content Include="Networks\TestData\Relationships\8.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\8.txt">
+        <Content Include="Networks\TestData\Relationships\8.txt" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\9.png">
+        <Content Include="Networks\TestData\Relationships\9.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\9.txt">
+        <Content Include="Networks\TestData\Relationships\9.txt" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\two triangles (blue).png">
+        <Content Include="Networks\TestData\Relationships\two triangles (blue).png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\two triangles (blue).txt">
+        <Content Include="Networks\TestData\Relationships\two triangles (blue).txt" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\two triangles.png">
+        <Content Include="Networks\TestData\Relationships\two triangles.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\Relationships\two triangles.txt">
+        <Content Include="Networks\TestData\Relationships\two triangles.txt" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Blue Line.png">
+        <Content Include="Networks\TestData\SingleShapes\Blue Line.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Blue rectangle.png">
+        <Content Include="Networks\TestData\SingleShapes\Blue rectangle.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Blue square.png">
+        <Content Include="Networks\TestData\SingleShapes\Blue square.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Blue triangle.png">
+        <Content Include="Networks\TestData\SingleShapes\Blue triangle.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Red Line.png">
+        <Content Include="Networks\TestData\SingleShapes\Red Line.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Red rectangle.png">
+        <Content Include="Networks\TestData\SingleShapes\Red rectangle.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Red square.png">
+        <Content Include="Networks\TestData\SingleShapes\Red square.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Red triangle.png">
+        <Content Include="Networks\TestData\SingleShapes\Red triangle.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Yellow Line.png">
+        <Content Include="Networks\TestData\SingleShapes\Yellow Line.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Yellow rectangle.png">
+        <Content Include="Networks\TestData\SingleShapes\Yellow rectangle.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Yellow square.png">
+        <Content Include="Networks\TestData\SingleShapes\Yellow square.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\SingleShapes\Yellow triangle.png">
+        <Content Include="Networks\TestData\SingleShapes\Yellow triangle.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
     </ItemGroup>
@@ -355,34 +361,34 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Content Include="Networks\TestData\ColorVariation\Blue rectangle.png">
+        <Content Include="Networks\TestData\ColorVariation\Blue rectangle.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\ColorVariation\Red rectangle 1.png">
+        <Content Include="Networks\TestData\ColorVariation\Red rectangle 1.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\ColorVariation\Red rectangle 2.png">
+        <Content Include="Networks\TestData\ColorVariation\Red rectangle 2.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\ColorVariation\White triangle.png">
+        <Content Include="Networks\TestData\ColorVariation\White triangle.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
     </ItemGroup>
 
     <ItemGroup>
-        <Content Include="Networks\TestData\ShapeTest\1.png">
+        <Content Include="Networks\TestData\ShapeTest\1.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\ShapeTest\2.png">
+        <Content Include="Networks\TestData\ShapeTest\2.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\ShapeTest\3.png">
+        <Content Include="Networks\TestData\ShapeTest\3.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\ShapeTest\4.png">
+        <Content Include="Networks\TestData\ShapeTest\4.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Networks\TestData\ShapeTest\5.png">
+        <Content Include="Networks\TestData\ShapeTest\5.png" Condition="'$(Configuration)' != 'Store'">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
     </ItemGroup>
@@ -390,6 +396,7 @@
     <ItemGroup>
         <PackageReference Include="System.IO.Ports" Version="6.0.0" />
         <PackageReference Include="System.Speech" Version="6.0.0" />
+        <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
     </ItemGroup>
 
     <ItemGroup>
@@ -423,4 +430,33 @@
         </None>
     </ItemGroup>
 
+    <!-- Consumer-only UI changes must not affect Debug or Release builds. -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Store'">
+        <DefineConstants>$(DefineConstants);STORE_BUILD</DefineConstants>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(Configuration)' == 'Store'">
+        <UpToDateCheckInput Include="..\BrainSimulator.Store\Package.appxmanifest" />
+    </ItemGroup>
+
+    <Target Name="ReadStorePackageVersion" BeforeTargets="GetAssemblyAttributes" Condition="'$(Configuration)' == 'Store'">
+        <XmlPeek XmlInputPath="$(MSBuildProjectDirectory)\..\BrainSimulator.Store\Package.appxmanifest" Query="/*[local-name()='Package']/*[local-name()='Identity']/@Version">
+            <Output TaskParameter="Result" PropertyName="StorePackageVersion" />
+        </XmlPeek>
+        <Error Condition="'$(StorePackageVersion)' == ''" Text="The Store package manifest must specify an identity version." />
+        <ItemGroup>
+            <AssemblyMetadata Include="StorePackageVersion" Value="$(StorePackageVersion)" />
+        </ItemGroup>
+    </Target>
+
+    <!-- The project reference copies the managed wrapper. Include its native
+         dependency in the Debug deployment layout and the Store publish output. -->
+    <ItemGroup Condition="'$(Configuration)' == 'Debug' Or '$(Configuration)' == 'Store'">
+        <Content Include="$(MSBuildProjectDirectory)\..\x64\$(Configuration)\NeuronEngine.dll" Link="NeuronEngine.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Remove="Help\**\*" />
+        <Content Include="Help\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
 </Project>

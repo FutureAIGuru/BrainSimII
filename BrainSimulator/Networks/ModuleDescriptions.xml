@@ -402,4 +402,9 @@ WHen the mouse cursor enters the dialog, it stops changes in attentaion and inti
 
 A relationship is like a UKS Link but ALSO has a relationship type. That way, we can represent that Area0 is related to Area1 by &gt;size (meaning that one is larger than the other). Relationships are automatically created for any properties which exist.  Properties with values have comparisionts of &lt;&gt;= while properties like color or shape are simply shows as = or !=.</description>
   </ModuleDescription>
+  <ModuleDescription>
+    <moduleName>ModuleSpikeRamp</moduleName>
+    <toolTip>Generates a spike train whose interval ramps through a list of periods</toolTip>
+    <description>The neuron labeled 'Out' fires a repeating spike train: SpikesPerStep spikes at each period in PeriodsMs (default 4 spikes each at 4, 8, 12 and 16ms), optionally ramping back down, followed by a silent gap of GapMs before repeating. Periods are converted to engine cycles from the refractory setting (refractory 0 or 1 = 4ms/cycle, refractory 4 = 1ms/cycle). Connect Out to the input of a rate-decoding circuit.</description>
+  </ModuleDescription>
 </ArrayOfModuleDescription>

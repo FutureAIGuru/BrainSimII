@@ -18,7 +18,13 @@ namespace BrainSimulator
     public class SynapseView
     {
         public static DisplayParams dp;
-        static NeuronArrayView theNeuronArrayView = null;
+        static NeuronArrayView theNeuronArrayViewI = null;
+        //weight bargraphs can be right-clicked before any synapse line has been drawn, so fall back to the main view
+        static NeuronArrayView theNeuronArrayView
+        {
+            get => theNeuronArrayViewI ?? MainWindow.arrayView;
+            set => theNeuronArrayViewI = value;
+        }
         public static Canvas theCanvas;
 
         public static readonly DependencyProperty SourceIDProperty =

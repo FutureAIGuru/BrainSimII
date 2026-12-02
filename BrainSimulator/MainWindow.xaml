@@ -1,4 +1,4 @@
-﻿<Window x:Class="BrainSimulator.MainWindow"
+<Window x:Class="BrainSimulator.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -88,10 +88,11 @@
                 <Separator />
                 <MenuItem Header="Recent" x:Name="MRUListMenu">
                 </MenuItem>
-                <MenuItem Header="Library">
-                    <MenuItem Header="BasicNeurons" Click="buttonLoad_Click"/>
-                    <MenuItem Header="HebbianSynapses" Click="buttonLoad_Click"/>
-                    <MenuItem Header="ColorIdentifier" Click="buttonLoad_Click"/>
+                <MenuItem Header="Library" x:Name="LibraryMenu">
+                    <MenuItem Header="Basic Neurons" Click="buttonLoad_Click"/>
+                    <MenuItem Header="Hebbian Synapses" Click="buttonLoad_Click"/>
+                    <MenuItem Header="Color Identifier" Click="buttonLoad_Click"/>
+                    <MenuItem Header="Atomic Thought Recognition" Click="buttonLoad_Click"/>
                     <MenuItem Header="SimVision" Click="buttonLoad_Click"/>
                     <MenuItem Header="Perception" Click="buttonLoad_Click"/>
                     <MenuItem Header="Imagination" Click="buttonLoad_Click"/>
@@ -279,7 +280,7 @@
                         <Image Source="/resources/github-9-24.ico"></Image>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="Join Discord discussion" Click="MenuItemOnlineDiscussions_Click" >
+                <MenuItem x:Name="menuJoinDiscord" Header="Join Discord discussion" Click="MenuItemOnlineDiscussions_Click" >
                     <MenuItem.Icon>
                         <Image Source="resources/discord_icon_24x24.ico"></Image>
                     </MenuItem.Icon>
@@ -289,7 +290,7 @@
                         <Image Source="resources/youtube-24.ico"></Image>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="Check for available updates" Click="MenuCheckForUpdates_Click"></MenuItem>
+                <MenuItem x:Name="menuCheckUpdates" Header="Check for available updates" Click="MenuCheckForUpdates_Click"></MenuItem>
                 <MenuItem Header="About" Click="Button_HelpAbout_Click"/>
             </MenuItem>
         </Menu>
@@ -327,9 +328,9 @@
                     <Image Source="/resources/icons/ZoomoriginalSize_16x.png" Height="20"></Image>
                 </Button>
                 <Label Visibility="Hidden" Width="5"></Label>
-                <CheckBox x:Name="checkBox" Content="All Synapses" Height="18" VerticalAlignment="Center" Checked="CheckBox_Checked" Unchecked="CheckBox_Unchecked"  />
+                <CheckBox x:Name="cbShowSynapses" Content="All Synapses" Height="18" VerticalAlignment="Center" IsChecked="True" Checked="ShowSynapses_Checked" Unchecked="ShowSynapses_Unchecked"  />
                 <Label Visibility="Hidden" Width="30"></Label>
-                <CheckBox x:Name="checkBoxAnimate" Content="Animate Synapses" Height="18" VerticalAlignment="Center" Checked="Animate_Checked" Unchecked="Animate_Unchecked"  />
+                <CheckBox x:Name="cbAnimateSynapses" Content="Animate Synapses" Height="18" VerticalAlignment="Center" IsChecked="True" Checked="Animate_Checked" Unchecked="Animate_Unchecked"  />
                 <Label Visibility="Hidden" Width="30"></Label>
                 <Button x:Name="buttonInit" FontSize="20" FontFamily="Segoe MDL2 Assets" Content="&#xEB9E;" Foreground="#FF00539C" VerticalAlignment="Top" Click="ButtonInit_Click" ToolTip="Reset all modules" Grid.Column="2" >
                     <!--<Image Source="/resources/Rewind.png" Height="20"></Image>-->
@@ -344,7 +345,7 @@
                 <RepeatButton  x:Name="buttonSingle" Delay="500" Interval="500" FontSize="20" FontFamily="Segoe MDL2 Assets" Content="&#xE893;" Foreground="#FF00539C" Click="ButtonSingle_Click" VerticalAlignment="Top" ToolTip="Run the engine one cycle" Grid.Column="2" >
                 </RepeatButton>
                 <Label x:Name="label1" Content="Speed:" Height="30" VerticalAlignment="Center" />
-                <Slider x:Name="slider" ValueChanged="slider_ValueChanged" IsSnapToTickEnabled="True" Value="5" 
+                <Slider x:Name="slider" ValueChanged="slider_ValueChanged" IsSnapToTickEnabled="True" Value="2" 
                     Width="140" ToolTip="Change the engine speed" Height="25" VerticalAlignment="Bottom"  />
                 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
